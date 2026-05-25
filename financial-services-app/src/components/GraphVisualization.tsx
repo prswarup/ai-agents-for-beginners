@@ -89,7 +89,7 @@ export default function GraphVisualization({ data }: { data: GraphData }) {
       .scaleExtent([0.25, 4])
       .on('zoom', e => g.attr('transform', e.transform.toString()));
     svg.call(zoom);
-    svg.call(zoom.translateBy, W / 2, H / 2);
+    // no manual translate — forceCenter handles centering
 
     // Clone data to avoid mutating props
     const nodes: SimNode[] = data.nodes.map(n => ({ ...n }));
@@ -110,7 +110,7 @@ export default function GraphVisualization({ data }: { data: GraphData }) {
           .strength(0.6)
       )
       .force('charge', d3.forceManyBody<SimNode>().strength(-600))
-      .force('center', d3.forceCenter(0, 0))
+      .force('center', d3.forceCenter(W / 2, H / 2))
       .force('collision', d3.forceCollide<SimNode>().radius(d => (d.type === 'organization' ? 34 : 26)));
 
     // Edge lines
